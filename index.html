@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería Masonry Real</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header con título -->
+        <header>
+            <h1>
+                <i class="fas fa-th-large"></i>
+                Galería Masonry Interactiva
+                <span class="version">v3.0</span>
+            </h1>
+            <p class="subtitle">Haz clic en los botones para ver la magia del layout dinámico</p>
+        </header>
+
+        <!-- Panel de controles -->
+        <section class="controls">
+            <div class="control-group">
+                <h3><i class="fas fa-filter"></i> Filtros por Tamaño</h3>
+                <div class="button-group">
+                    <button class="btn filter-btn active" data-filter="all" id="filterAll">
+                        <i class="fas fa-border-all"></i> Todas
+                    </button>
+                    <button class="btn filter-btn" data-filter="normal" id="filterNormal">
+                        <i class="fas fa-square"></i> Normales
+                    </button>
+                    <button class="btn filter-btn" data-filter="tall" id="filterTall">
+                        <i class="fas fa-arrows-alt-v"></i> Altas
+                    </button>
+                    <button class="btn filter-btn" data-filter="wide" id="filterWide">
+                        <i class="fas fa-arrows-alt-h"></i> Anchas
+                    </button>
+                    <button class="btn filter-btn" data-filter="big" id="filterBig">
+                        <i class="fas fa-expand-alt"></i> Grandes
+                    </button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3><i class="fas fa-sliders-h"></i> Tamaño del Grid</h3>
+                <div class="button-group">
+                    <button class="btn size-btn" data-size="small" id="sizeSmall">
+                        <i class="fas fa-th-small"></i> Pequeño
+                    </button>
+                    <button class="btn size-btn active" data-size="medium" id="sizeMedium">
+                        <i class="fas fa-th"></i> Medio
+                    </button>
+                    <button class="btn size-btn" data-size="large" id="sizeLarge">
+                        <i class="fas fa-th-large"></i> Grande
+                    </button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3><i class="fas fa-cogs"></i> Acciones</h3>
+                <div class="actions">
+                    <button class="btn btn-primary" id="redistributeBtn">
+                        <i class="fas fa-random"></i> Redistribuir
+                    </button>
+                    <button class="btn btn-success" id="addCardBtn">
+                        <i class="fas fa-plus"></i> Añadir Tarjeta
+                    </button>
+                    <button class="btn btn-secondary" id="shuffleBtn">
+                        <i class="fas fa-random"></i> Mezclar Orden
+                    </button>
+                    <button class="btn btn-danger" id="resetBtn">
+                        <i class="fas fa-undo"></i> Reiniciar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estadísticas -->
+        <section class="stats">
+            <div class="stat">
+                <i class="fas fa-layer-group"></i>
+                <div>
+                    <span class="stat-value" id="totalCards">6</span>
+                    <span class="stat-label">Tarjetas Totales</span>
+                </div>
+            </div>
+            <div class="stat">
+                <i class="fas fa-expand-arrows-alt"></i>
+                <div>
+                    <span class="stat-value" id="visibleCards">6</span>
+                    <span class="stat-label">Visibles</span>
+                </div>
+            </div>
+            <div class="stat">
+                <i class="fas fa-heart"></i>
+                <div>
+                    <span class="stat-value" id="likedCards">0</span>
+                    <span class="stat-label">Me gusta</span>
+                </div>
+            </div>
+            <div class="stat">
+                <i class="fas fa-chart-pie"></i>
+                <div>
+                    <span class="stat-value" id="gridSize">Medio</span>
+                    <span class="stat-label">Tamaño Grid</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galería principal -->
+        <main class="gallery-grid" id="galleryGrid">
+            <!-- Tarjetas existentes (las imágenes no se tocan) -->
+            <article class="card" data-id="1" data-size="normal" data-category="naturaleza">
+                <figure>
+                    <img src="https://picsum.photos/id/10/400/400" alt="Bosque" loading="lazy">
+                </figure>
+                <div class="card-content">
+                    <h3>Naturaleza</h3>
+                    <p>Vista del bosque.</p>
+                </div>
+            </article>
+
+            <article class="card card-tall" data-id="2" data-size="tall" data-category="aventura">
+                <figure>
+                    <img src="https://picsum.photos/id/15/400/600" alt="Cascada" loading="lazy">
+                </figure>
+                <div class="card-content">
+                    <h3>Aventura</h3>
+                    <p>Explorando cascadas altas.</p>
+                </div>
+            </article>
+
+            <article class="card card-wide" data-id="3" data-size="wide" data-category="paisaje">
+                <figure>
+                    <img src="https://picsum.photos/id/28/600/400" alt="Paisaje" loading="lazy">
+                </figure>
+                <div class="card-content">
+                    <h3>Horizonte</h3>
+                    <p>Un paisaje amplio para probar el grid.</p>
+                </div>
+            </article>
+
+            <article class="card" data-id="4" data-size="normal" data-category="animales">
+                <figure>
+                    <img src="https://picsum.photos/id/40/400/400" alt="Gato" loading="lazy">
+                </figure>
+                <div class="card-content">
+                    <h3>Mascotas</h3>
+                    <p>Un gato curioso.</p>
+                </div>
+            </article>
+
+            <article class="card card-big" data-id="5" data-size="big" data-category="ciudad">
+                <figure>
+                    <img src="https://picsum.photos/id/56/800/800" alt="Ciudad" loading="lazy">
+                </figure>
+                <div class="card-content">
+                    <h3>Urbanismo</h3>
+                    <p>La ciudad nunca duerme.</p>
+                </div>
+            </article>
+
+            <article class="card card-tall" data-id="6" data-size="tall" data-category="arquitectura">
+                <figure>
+                    <img src="https://picsum.photos/id/88/400/600" alt="Arquitectura" loading="lazy">
+                </figure>
+                <div class="card-content">
+                    <h3>Diseño</h3>
+                    <p>Estructuras complejas.</p>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <!-- Área de notificaciones -->
+    <div class="notification-area" id="notificationArea"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
